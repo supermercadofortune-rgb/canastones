@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de Navidad – Super Mercado Fortune</title>
+<meta property="og:title" content="Catálogo de Navidad – Canastones Navideños">
+<meta property="og:description" content="Super Mercado Fortune · Pedidos y consultas: 69484308">
+<meta property="og:type" content="website">
+<!-- Después de publicar, cambia esta línea por: https://TU-USUARIO.github.io/NOMBRE-REPO/img/p-1.jpg -->
+<meta property="og:image" content="https://supermercadofortune-rgb.github.io/canastones/img/p-1.jpg">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden}
+  body{background:radial-gradient(circle at 50% 30%,#7a0f1a 0%,#3b050c 70%,#220308 100%);font-family:system-ui,Arial,sans-serif;color:#fff;display:flex;flex-direction:column}
+  header{text-align:center;padding:10px 12px 0;font-size:14px;letter-spacing:.5px;color:#ffe9b0}
+  #stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:8px}
+  #book{box-shadow:0 10px 40px rgba(0,0,0,.6)}
+  .page{background:#fff;overflow:hidden}
+  .page img{width:100%;height:100%;display:block;object-fit:fill;-webkit-user-drag:none;user-select:none}
+  footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+  button{background:#c8102e;color:#fff;border:2px solid #f5c542;border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
+  button:active{transform:scale(.94)}
+  #count{min-width:70px;text-align:center;font-size:14px;color:#ffe9b0}
+  #hint{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);padding:10px 16px;border-radius:12px;font-size:14px;pointer-events:none;transition:opacity .6s;z-index:5;text-align:center}
+</style>
+</head>
+<body>
+<header>🎄 Super Mercado Fortune · Catálogo de Navidad</header>
+<div id="stage"><div id="book">
+  <div class="page"><img src="img/p-1.jpg" alt="Portada"></div>
+  <div class="page"><img src="img/p-2.jpg" alt="Canastones 300 y 310"></div>
+  <div class="page"><img src="img/p-3.jpg" alt="Canastones 250 y 400"></div>
+  <div class="page"><img src="img/p-4.jpg" alt="Canastón Premium Blanco y Rojo"></div>
+  <div class="page"><img src="img/p-5.jpg" alt="Canastón Navideño 450"></div>
+  <div class="page"><img src="img/p-6.jpg" alt="Contacto"></div>
+</div></div>
+<footer>
+  <button id="prev" aria-label="Anterior">‹</button>
+  <span id="count">1 / 6</span>
+  <button id="next" aria-label="Siguiente">›</button>
+</footer>
+<div id="hint">👆 Toca o arrastra la esquina<br>de la página para pasar la hoja</div>
+
+<script src="lib/page-flip.browser.js"></script>
+<script>
+(function(){
+  var W=595,H=842, total=6;
+  var stage=document.getElementById('stage');
+  function fit(){
+    var aw=stage.clientWidth-16, ah=stage.clientHeight-16;
+    var wide=aw>=ah*(W/H)*1.6;           // modo libro abierto en pantallas anchas
+    var pw=wide?aw/2:aw;
+    var scale=Math.min(pw/W, ah/H);
+    return {w:Math.floor(W*scale), h:Math.floor(H*scale)};
+  }
+  var s=fit();
+  var flip=new St.PageFlip(document.getElementById('book'),{
+    width:s.w,height:s.h,size:'fixed',showCover:true,usePortrait:true,
+    maxShadowOpacity:.5,drawShadow:true,flippingTime:800,
+    useMouseEvents:true,clickEventForward:false,mobileScrollSupport:false,
+    showPageCorners:true,disableFlipByClick:false,autoSize:false
+  });
+  flip.loadFromHTML(document.querySelectorAll('.page'));
+  var count=document.getElementById('count');
+  function upd(){count.textContent=(flip.getCurrentPageIndex()+1)+' / '+total}
+  flip.on('flip',upd);
+  document.getElementById('prev').onclick=function(){flip.flipPrev()};
+  document.getElementById('next').onclick=function(){flip.flipNext()};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')flip.flipNext(); if(e.key==='ArrowLeft')flip.flipPrev();
+  });
+  var hint=document.getElementById('hint');
+  function hide(){hint.style.opacity=0}
+  setTimeout(hide,3500); document.addEventListener('pointerdown',hide,{once:true});
+  var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){location.reload()},350)});
+})();
+</script>
+</body>
+</html>
